@@ -30,17 +30,21 @@ case "$choice" in
   nitpicker) cat <<'EOF'
 nitpicker
   Diff gates: run `nitpicker` from the branch. It reviews uncommitted changes plus branch
-  commits vs the default branch, and has no base flag. `--prompt "<...>"` (there is no
-  positional prompt) carries the gate's review criteria and refute instruction — always pass
-  them, since the built-in criteria are generic — plus a scope note when the gate targets
-  less. A gate whose diff is not "uncommitted + branch vs default" (another base, one
-  cluster's change) goes through `ask` with the diff written to a file and passed as
-  --context-file.
+  commits vs the default branch. Pass `--base <ref>` to diff against another ref instead
+  of the default branch (stacked branch `--base origin/feat/foo`, top commit `--base HEAD~1`,
+  or uncommitted changes only `--base HEAD`) — do not try to narrow the diff range with a
+  scope note in `--prompt`. `--prompt "<...>"` (there is no positional prompt) carries the
+  gate's review criteria and refute instruction — always pass them, since the built-in
+  criteria are generic. Only when the gate targets a non-contiguous slice (specific files
+  or hunks, not a git ref range) go through `ask` with the diff written to a file and
+  passed as `--context-file`.
   Everything else (options, plans, positive confirmations, surveys): `nitpicker ask
-  [--context-file <path>] "<question>"` — ask preserves dissent, and --context-file carries
-  docs that live outside the repo. A GitHub PR: `nitpicker pr --no-comment [<url>]` —
-  drop --no-comment only when the user asked to post the review. Existing code with
-  no diff: `nitpicker --analyze <path>`.
+  [--context-file <path>] "<question>"` — ask preserves dissent. Reviewer tools are
+  confined to `--repo`, so files outside the repo (`/tmp/...`, scratchpads, another repo)
+  mentioned only as paths in `--prompt` or `ask` cannot be read — pass them via
+  `--context-file`. A GitHub PR: `nitpicker pr --no-comment [<url>]` — drop --no-comment
+  only when the user asked to post the review. Existing code with no diff:
+  `nitpicker --analyze <path>`.
   nitpicker is built for agent callers — bounded report, meaningful exit codes, session
   persisted under ~/.nitpicker/sessions — so defensive wrappers only subtract. Run it
   bare and foreground and read the full report: `| tail` masks the exit code and cuts
