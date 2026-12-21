@@ -45,6 +45,9 @@ nitpicker
   `--context-file`. A GitHub PR: `nitpicker pr --no-comment [<url>]` — drop --no-comment
   only when the user asked to post the review. Existing code with no diff:
   `nitpicker --analyze <path>`.
+  Keep the default debate. `--no-debate` is not a cheaper mode: it runs every configured
+  reviewer as a full independent exploration plus an aggregator (cost scales with the
+  reviewer count), and drops the critic that falsifies findings.
   nitpicker is built for agent callers — bounded report, meaningful exit codes, session
   persisted under ~/.nitpicker/sessions — so defensive wrappers only subtract. Run it
   bare and foreground and read the full report: `| tail` masks the exit code and cuts
