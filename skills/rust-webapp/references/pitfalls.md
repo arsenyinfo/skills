@@ -116,7 +116,7 @@ let result = sqlx::query!("DELETE FROM tasks WHERE id = $1", id)
     .await?;
 
 if result.rows_affected() == 0 {
-    return Err(anyhow::anyhow!("Not found").into());
+    return Err(AppError::NotFound);
 }
 ```
 

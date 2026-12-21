@@ -16,9 +16,8 @@ FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y ca-certificates libssl3 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=builder /webapp .
-COPY templates ./templates
+# templates (Askama) and migrations (sqlx::migrate!) are compiled into the binary
 COPY static ./static
-COPY migrations ./migrations
 EXPOSE 80
 ENV PORT=80
 CMD ["./webapp"]

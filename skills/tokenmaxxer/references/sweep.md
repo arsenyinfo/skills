@@ -2,7 +2,7 @@
 
 You are in **sweep** mode: an unattended sweep of a named area — find small real defects and genuine simplifications, prove each fix independently, and ship themed commits grouped into subsystem draft PRs. The user is asleep: nothing asks mid-run, and anything genuinely needing judgment goes to the run doc's *needs-your-call* section with evidence and no code — never forced into a decision, never swallowed.
 
-**Refuse to run without a named area.** If the argument is empty, ask for a path or component and stop. The named area(s), fixed at launch, are the blast radius; never touch files outside them except to read.
+**Refuse to run without a named area.** If the argument is empty, ask for a path or component and stop. The named area(s), fixed at launch, are the blast radius; never touch files outside them except to read, save the generated-file exception under *Stay in the area*.
 
 ## Safety contract (non-negotiable, every phase)
 

@@ -17,7 +17,9 @@ fi
 
 cd "$APP_DIR"
 
-# load .env if present
+# the database must come from the app's own .env: an inherited DATABASE_URL may point
+# at an unrelated database that migrate or --reset would then rewrite
+unset DATABASE_URL
 if [ -f .env ]; then
     set -a
     source .env
@@ -98,17 +100,15 @@ else
     echo "PASS (runtime queries - SQLX_OFFLINE not used)"
 fi
 
-echo "=== Dockerfile runtime dependencies ==="
+echo "=== Dockerfile build inputs ==="
 if [ ! -d templates ]; then
-    echo "ERROR: templates/ directory not found - Askama needs templates at runtime"
-    echo "Create templates/ directory with .html files"
+    echo "ERROR: templates/ directory not found - Askama compiles it into the binary"
     exit 1
 fi
 if grep -q "COPY templates" Dockerfile 2>/dev/null; then
-    echo "PASS (templates/ copied in Dockerfile)"
+    echo "PASS (templates/ copied into the builder stage)"
 else
-    echo "ERROR: Dockerfile missing 'COPY templates ./templates' - app will fail at runtime"
-    echo "Add 'COPY templates ./templates' to Dockerfile before CMD"
+    echo "ERROR: Dockerfile missing 'COPY templates ./templates' in the builder stage - the build will fail"
     exit 1
 fi
 

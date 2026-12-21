@@ -72,6 +72,8 @@ CREATE TABLE IF NOT EXISTS users (
     name TEXT NOT NULL
 );
 
+ALTER TABLE tasks ADD COLUMN IF NOT EXISTS owner_id INTEGER REFERENCES users(id);
+
 -- foreign key example
 CREATE TABLE IF NOT EXISTS comments (
     id SERIAL PRIMARY KEY,

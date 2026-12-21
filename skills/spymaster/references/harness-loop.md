@@ -6,27 +6,6 @@ The loop is the control plane. The model proposes; the harness disposes — one 
 
 Spell every step out. Do not hide them inside a black-box runtime — each is a place a bug or an unauthorized action can enter.
 
-```
-        ┌───────────────────────────────────────────────┐
-        v                                                │
- [1] build context  ── stable first, volatile last       │
- [2] model call     ── returns final answer or tool calls │
- [3] parse action   ── extract calls; reject malformed    │
- [4] validate schema ── types, required, ranges           │
- [5] classify risk  ── read / write / comms / destructive │
- [6] permission gate ── allowed? else deny (still a result)│
-       │                                                  │
-       ├── high-risk ─> pause for approval ──> denied ────┤
-       │                                                  │
- [7] execute        ── retries/timeouts, capture output    │
- [8] normalize obs  ── success/partial/blocked/failed      │
- [9] record trace   ── inputs, decision, result, ids       │
- [10] stop? ──no──────────────────────────────────────────┘
-        │yes
-        v
-   finalize + summary
-```
-
 1. **Build context.** System instructions, loaded skills, history, working memory, retrieved content into one payload. Stable content first (cache-friendly), volatile last.
 2. **Model call.** Send context plus the tool catalog. Back comes a final answer or one-plus tool calls.
 3. **Parse proposed action.** Extract calls, check JSON structure. Malformed calls never reach the tool layer — they return a validation observation.

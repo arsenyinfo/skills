@@ -51,7 +51,7 @@ Reference: [Handlers](./references/handlers.md) - CRUD patterns, router setup, t
 ### Phase 4: Frontend
 
 1. Update Askama templates in `templates/`
-2. Delete unused template files (create.html, edit.html if not needed)
+2. Delete unused templates (create.html, edit.html if not needed) together with their `#[derive(Template)]` structs, handlers and routes in `main.rs` — Askama checks every derive at compile time
 3. Default to `HTMX + Alpine.js` for simpler CRUD, forms, filters, and small local UI state
 4. Use `DataStar` only when the Rust app needs a more advanced reactive surface:
    - SSE-first or realtime UI

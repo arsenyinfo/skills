@@ -20,10 +20,12 @@ if [ -z "$APP_NAME" ]; then
     exit 1
 fi
 
-# resolve "." to absolute path
-if [ "$OUTPUT_DIR" = "." ]; then
-    OUTPUT_DIR="$(pwd)"
-fi
+# absolute, so MARKER still names the same file after the cd into OUTPUT_DIR below
+case "$OUTPUT_DIR" in
+    .) OUTPUT_DIR="$(pwd)" ;;
+    /*) ;;
+    *) OUTPUT_DIR="$(pwd)/$OUTPUT_DIR" ;;
+esac
 
 # the marker is written after the template copy and removed once Neon setup
 # succeeds, so its presence proves a prior run of THIS script died mid-way -

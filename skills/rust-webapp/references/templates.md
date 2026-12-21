@@ -184,11 +184,12 @@ Use `{% block head %}` for page-specific additions.
 
 ## Checkbox Handling
 
-Checkboxes don't send value when unchecked. Use hidden field:
+Checkboxes don't send a value when unchecked. A hidden `false` field fills the gap, but it must be disabled while the box is checked: otherwise both values are sent and `Form` rejects the duplicate `completed` field.
 
 ```html
-<input type="hidden" name="completed" value="false">
-<input type="checkbox" name="completed" value="true" {% if task.completed %}checked{% endif %}>
+<input type="hidden" name="completed" value="false" {% if task.completed %}disabled{% endif %}>
+<input type="checkbox" name="completed" value="true" {% if task.completed %}checked{% endif %}
+       onchange="this.previousElementSibling.disabled = this.checked">
 ```
 
 ## PicoCSS

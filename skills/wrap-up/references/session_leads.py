@@ -9,6 +9,7 @@ Exit 2 when the transcript cannot be found or does not parse as expected.
 """
 
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -131,7 +132,9 @@ def effective_dir(command: str, cwd: Path | None) -> Path | None:
     if not hints:
         return cwd
     target = Path(hints[-1].strip("\"'").rstrip(";&|)")).expanduser()
-    return target if target.is_absolute() or cwd is None else cwd / target
+    resolved = target if target.is_absolute() or cwd is None else cwd / target
+    # lexical `..` would make /repo look like a parent of /repo/../sibling
+    return Path(os.path.normpath(resolved))
 
 
 def outside(path: Path | None, main_dir: Path | None) -> bool:

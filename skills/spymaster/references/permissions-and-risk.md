@@ -30,8 +30,8 @@ Every tool gets a row. No tool ships without one. Worked example:
 
 | Tool | Risk class | Side effect | Approval required | Notes |
 |---|---|---|---|---|
-| `repo.search` | read_public | none | no | Bounded output; auto-run at any level. |
-| `repo.write_file` | local_write | writes to local worktree | no (Level ≥2) | Reversible; never writes outside the area. |
+| `repo.search` | read_public | none | no (Level ≥1) | Bounded output; auto-run from Level 1. |
+| `repo.write_file` | local_write | writes to local worktree | yes at Level 3; no at Level ≥4 | Reversible; never writes outside the area. Not available below Level 3. |
 | `deploy.prepare` | read_private | none — emits a plan artifact | no | Read-only first half of the draft/commit split. |
 | `deploy.commit` | deploy_or_runtime_change | live deploy | **yes, always** | Consumes a `deploy.prepare` artifact + explicit approval. |
 | `email.create_draft` | local_write | stores a draft, sends nothing | no | Reviewable artifact; no external effect. |
