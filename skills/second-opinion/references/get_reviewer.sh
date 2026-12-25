@@ -50,8 +50,10 @@ nitpicker
   reviewer count), and drops the critic that falsifies findings.
   nitpicker is built for agent callers — bounded report, meaningful exit codes, session
   persisted under ~/.nitpicker/sessions — so defensive wrappers only subtract. Run it
-  bare and foreground and read the full report: `| tail` masks the exit code and cuts
-  findings; retry/`until` loops retry away a block; backgrounding adds polling for nothing.
+  bare and read the full report: `| tail` masks the exit code and cuts findings;
+  retry/`until` loops retry away a block. If the review may exceed the harness's foreground
+  limit (10 min in Claude Code), use its native background mode and wait for the completion
+  notice; never poll.
   Verdict contract: non-zero exit (1 hard failure, 3 degraded) is reviewer failure — fail
   closed. Diff, PR, and analyze runs: exit 0 with the exact output
   `No findings. Great job! 🎉` is a clean pass; anything else is findings to triage. `ask`
